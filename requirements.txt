@@ -1,0 +1,18 @@
+# Runtime dependencies for pygamesbot
+# Python 3.10+ is required by the project.
+
+numpy
+pyperclip==1.11.0
+pynput==1.8.1
+opencv-python==4.13.0.90
+pillow==12.2.0
+pyscreeze==1.0.1
+requests==2.33.0
+pyautogui>=0.9.54
+psutil>=5.9.0
+
+# Platform-specific dependencies
+pydirectinput==1.0.4; sys_platform == "win32"
+pywin32==311; sys_platform == "win32"
+pyobjc-framework-Cocoa>=9.0; sys_platform == "darwin"
+python-xlib>=0.33; sys_platform == "linux"

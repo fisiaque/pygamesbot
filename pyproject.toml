@@ -1,0 +1,95 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pygamesbot"
+version = "1.0.0"
+authors = [
+  { name="fisiaque", email="ar754456@gmail.com" },
+]
+description = "A cross-platform Python library to control game windows and interact with them through keyboard and mouse inputs"
+keywords = ["game", "bot", "automation", "keyboard", "mouse", "roblox", "cross-platform"]
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Topic :: Games/Entertainment",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Intended Audience :: Developers",
+]
+requires-python = ">=3.10"
+
+dependencies = [
+  "pyperclip==1.11.0",
+  "pynput==1.8.1",
+  "opencv-python==4.13.0.90",
+  "pillow==12.2.0",
+  "pyscreeze==1.0.1",
+  "requests==2.33.0",
+  "pyautogui>=0.9.54",
+  "psutil>=5.9.0",
+  # windows only
+  "pydirectinput==1.0.4; sys_platform == 'win32'",
+  "pywin32==311; sys_platform == 'win32'",
+  # macos only
+  "pyobjc-framework-Cocoa>=9.0; sys_platform == 'darwin'",
+  # linux only
+  "python-xlib>=0.33; sys_platform == 'linux'",
+]
+
+[project.urls]
+Homepage = "https://github.com/fisiaque/pygamesbot"
+Issues = "https://github.com/fisiaque/pygamesbot/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pygamesbot"]
+
+[project.optional-dependencies]
+test = [
+  "pytest>=8.0.0",
+  "pytest-cov>=6.0.0",
+]
+dev = [
+  "pre-commit>=4.0.0",
+  "ruff>=0.4.0",
+  "mypy>=1.10.0",
+  "pytest>=8.0.0",
+  "pytest-cov>=6.0.0",
+]
+
+[dependency-groups]
+test = [
+  "pytest>=8.0.0",
+  "pytest-cov>=6.0.0",
+]
+dev = [
+  "pre-commit>=4.0.0",
+  "ruff>=0.4.0",
+  "mypy>=1.10.0",
+  {include-group = "test"},
+]
+
+[tool.pytest.ini_options]
+addopts = "--cov=pygamesbot --cov=tests"
+testpaths = ["tests"]
+
+[tool.mypy]
+files = ["src"]
+ignore_missing_imports = true
+disallow_incomplete_defs = true
+disable_error_code = ["import-untyped"]
+
+[tool.ruff]
+target-version = "py310"
+fix = true
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+ignore = ["E501"]
